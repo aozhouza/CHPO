@@ -1,0 +1,20 @@
+import gym
+import gym_hybrid
+import time
+
+
+if __name__ == '__main__':
+    env = gym.make('Sliding-v0')
+    env.reset()
+
+    ACTION_SPACE = env.action_space[0].n
+    PARAMETERS_SPACE = env.action_space[1].shape[0]
+    OBSERVATION_SPACE = env.observation_space.shape[0]
+
+    done = False
+    done_num=0
+    while True:
+        state, reward,cost, done, info = env.step(env.action_space.sample())
+        # print(f'State: {state} Reward: {reward} Done: {done}')
+            
+        time.sleep(0.1)
